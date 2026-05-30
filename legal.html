@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal & Compliance | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-blue: #60a5fa;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+    }
+    .header h1 { color: var(--accent-blue); }
+    
+    .btn {
+      padding: 0.5rem 1rem; background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green); color: var(--accent-green);
+      border-radius: 8px; text-decoration: none; cursor: pointer;
+    }
+    
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    
+    .card {
+      background: var(--bg-card); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;
+    }
+    .card h2 { color: var(--accent-blue); margin-bottom: 1rem; font-size: 1.25rem; }
+    
+    /* Accordion */
+    .acc-item { border-bottom: 1px solid var(--border); margin-bottom: 0.5rem; }
+    .acc-btn { width: 100%; text-align: left; background: none; border: none; color: var(--text-primary); font-weight: 600; padding: 1rem 0; cursor: pointer; display: flex; justify-content: space-between; }
+    .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.3s; color: var(--text-secondary); font-size: 0.9rem; }
+    .acc-item.open .acc-content { max-height: 200px; padding-bottom: 1rem; }
+    
+    /* Calculator */
+    input[type=number], input[type=text] {
+      width: 100%; padding: 0.5rem; background: var(--bg-secondary);
+      border: 1px solid var(--border); color: white; border-radius: 4px; margin-bottom: 1rem;
+    }
+    
+    .snap-result {
+      padding: 1rem; border-radius: 8px; text-align: center; font-weight: 800; font-size: 1.2rem;
+    }
+    .snap-pass { background: rgba(74,222,128,0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
+    .snap-fail { background: rgba(248,113,113,0.2); color: #f87171; border: 1px solid #f87171; }
+    
+    /* Waiver Builder */
+    .waiver-preview {
+      margin-top: 1rem; padding: 1rem; background: white; color: black;
+      font-family: serif; font-size: 0.8rem; border-radius: 4px; height: 200px; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Legal & Compliance</h1>
+    <a href="hub.html" class="btn">Back to Hub</a>
+  </div>
+
+  <div class="grid">
+    <!-- Left Col -->
+    <div>
+      <div class="card" style="margin-bottom: 2rem;">
+        <h2>Common Objections (Ohio Law)</h2>
+        
+        <div class="acc-item">
+          <button class="acc-btn">Liability if someone gets hurt? <span>+</span></button>
+          <div class="acc-content">
+            <strong>ORC § 2305.38</strong> provides immunity for uncompensated volunteers of nonprofit charitable organizations. As long as there is no "willful or wanton misconduct," volunteers are shielded, and standard assumption-of-risk waivers cover the city.
+          </div>
+        </div>
+        
+        <div class="acc-item">
+          <button class="acc-btn">Does this legalize camping? <span>+</span></button>
+          <div class="acc-content">
+            No. The legal framework is a <strong>"Stewardship Agreement,"</strong> not a lease or campground permit. It utilizes administrative discretion in enforcement, similar to the existing pre-clearance notice periods, but contingent on verified conservation hours.
+          </div>
+        </div>
+        
+        <div class="acc-item">
+          <button class="acc-btn">Community Service validity? <span>+</span></button>
+          <div class="acc-content">
+            Franklin County Municipal Court Community Sanctions Unit allows conservation work for court-ordered hours, provided the site is a pre-approved 501(c)(3) or government entity.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>SNAP ABAWD Hour Calculator</h2>
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem;">
+          Verified unpaid community service qualifies for Ohio SNAP requirements (Form JFS 07410).
+        </p>
+        
+        <label>Hours per week per participant:</label>
+        <input type="number" id="snap-hours" value="15" min="0" max="40">
+        
+        <div id="snap-box" class="snap-result snap-fail">
+          60 hrs/mo — DOES NOT MEET (Needs 80)
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Col -->
+    <div>
+      <div class="card">
+        <h2>Waiver Builder (Ohio Template)</h2>
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem;">
+          Generates ORC-compliant assumption of risk text.
+        </p>
+        
+        <label>Sponsoring Organization:</label>
+        <input type="text" id="w-org" value="PlugPuppy LLC / Columbus Rec & Parks">
+        
+        <label>Specific Hazards to List:</label>
+        <input type="text" id="w-hazards" value="rough terrain, ticks, sharp tools, poison ivy">
+        
+        <div class="waiver-preview" id="waiver-text">
+          <!-- Populated by JS -->
+        </div>
+        
+        <button class="btn" style="margin-top:1rem; width:100%" onclick="printWaiver()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Accordion
+    document.querySelectorAll('.acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        btn.querySelector('span').innerText = item.classList.contains('open') ? '-' : '+';
+      });
+    });
+
+    // SNAP Calc
+    const snapInput = document.getElementById('snap-hours');
+    const snapBox = document.getElementById('snap-box');
+    
+    snapInput.addEventListener('input', () => {
+      const wk = parseInt(snapInput.value) || 0;
+      const mo = wk * 4; // Simplified JFS calculation
+      
+      if(mo >= 80) {
+        snapBox.className = 'snap-result snap-pass';
+        snapBox.innerText = `${mo} hrs/mo — MEETS JFS 07410 REQ`;
+      } else {
+        snapBox.className = 'snap-result snap-fail';
+        snapBox.innerText = `${mo} hrs/mo — DOES NOT MEET (Needs 80)`;
+      }
+    });
+    snapInput.dispatchEvent(new Event('input'));
+
+    // Waiver
+    const wOrg = document.getElementById('w-org');
+    const wHazards = document.getElementById('w-hazards');
+    const wText = document.getElementById('waiver-text');
+
+    function updateWaiver() {
+      wText.innerHTML = `
+        <strong>VOLUNTEER RELEASE AND WAIVER OF LIABILITY</strong><br><br>
+        This Release and Waiver of Liability is executed in favor of <strong>${wOrg.value}</strong>, its directors, officers, employees, and agents.<br><br>
+        <strong>1. Assumption of Risk:</strong> The Volunteer understands that the work may include activities that are inherently hazardous, including but not limited to: <em>${wHazards.value}</em>. The Volunteer hereby expressly and specifically assumes the risk of injury or harm in the activities.<br><br>
+        <strong>2. Release and Waiver:</strong> The Volunteer does hereby release and forever discharge and hold harmless the Organization from any and all liability, claims, and demands which arise or may hereafter arise from Volunteer's activities.<br><br>
+        <strong>3. Insurance:</strong> The Volunteer understands that the Organization does not carry or maintain health, medical, or disability insurance coverage for any Volunteer.<br><br>
+        <em>Signature: ______________________ Date: ________</em>
+      `;
+    }
+    
+    wOrg.addEventListener('input', updateWaiver);
+    wHazards.addEventListener('input', updateWaiver);
+    updateWaiver();
+
+    function printWaiver() {
+      const win = window.open('', '', 'height=700,width=700');
+      win.document.write('<html><head><title>Waiver</title></head><body style="font-family:serif; padding:2rem;">');
+      win.document.write(wText.innerHTML);
+      win.document.write('</body></html>');
+      win.document.close();
+      win.print();
+    }
+  </script>
+</body>
+</html>

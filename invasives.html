@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invasive Species Field Guide | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-red: #f87171;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .header h1 { color: var(--accent-red); font-size: 1.5rem; }
+    
+    .btn {
+      padding: 0.5rem 1rem;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent-red); color: #000; border-color: var(--accent-red); }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    /* Carousel Cards */
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      overflow: hidden;
+    }
+    .card {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.3s ease-in-out;
+    }
+    
+    .img-placeholder {
+      width: 100%;
+      height: 180px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .card h2 { color: var(--accent-red); margin-bottom: 0.5rem; }
+    .card p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+    .tag { display: inline-block; padding: 0.2rem 0.5rem; background: rgba(248,113,113,0.2); color: var(--accent-red); border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem; }
+
+    .controls { display: flex; justify-content: space-between; margin-top: 1rem; }
+    .controls button { padding: 0.5rem 1rem; background: var(--bg-secondary); border: 1px solid var(--border); color: white; border-radius: 8px; cursor: pointer; }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .counter button {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      cursor: pointer;
+    }
+    .counter span { width: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Invasives ID</h1>
+    <a href="hub.html" class="btn">Hub</a>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('guide')">Field Guide</div>
+    <div class="tab" onclick="switchTab('list')">Checklist</div>
+  </div>
+
+  <div id="guide" class="view active">
+    <div class="carousel" id="carousel">
+      <!-- Card 1 -->
+      <div class="card" style="transform: translateX(0%);">
+        <div class="img-placeholder">🌿</div>
+        <h2>Bush Honeysuckle</h2>
+        <span class="tag">Priority: High</span>
+        <p>Dominant understory invader. Opposite leaves, tubular white/yellow flowers, red berries in pairs.</p>
+        <div style="font-size:0.9rem;">
+          <strong>Removal:</strong> Pull small plants. Cut stumps must be treated with herbicide to prevent resprouting.<br>
+          <strong>Cost impact:</strong> $1,500-$5,000/acre professional removal.
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card" style="transform: translateX(100%);">
+        <div class="img-placeholder">🌳</div>
+        <h2>Bradford Pear</h2>
+        <span class="tag">Priority: High</span>
+        <p>Illegal to sell/plant in Ohio since 2023. Glossy dark green leaves, white flowers, weak V-shaped crotches.</p>
+        <div style="font-size:0.9rem;">
+          <strong>Removal:</strong> Requires chainsaw and stump treatment.<br>
+          <strong>Cost impact:</strong> $300-$1,500 per tree. Prone to catastrophic structural failure.
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card" style="transform: translateX(200%);">
+        <div class="img-placeholder">🌱</div>
+        <h2>Garlic Mustard</h2>
+        <span class="tag">Priority: Medium</span>
+        <p>Biennial herb. First year rosette, second year tall stem with small white flowers. Smells like garlic when crushed.</p>
+        <div style="font-size:0.9rem;">
+          <strong>Removal:</strong> Hand-pull before seed pods open. Must remove the entire root. Bag and dispose (do not compost).
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button onclick="moveCard(-1)">← Prev</button>
+      <button onclick="moveCard(1)">Next →</button>
+    </div>
+  </div>
+
+  <div id="list" class="view">
+    <div style="margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+      Log patches found for the eradication team.
+    </div>
+    
+    <div class="checklist-item">
+      <div>Honeysuckle Patches</div>
+      <div class="counter">
+        <button onclick="updateCount('hs', -1)">-</button>
+        <span id="cnt-hs">0</span>
+        <button onclick="updateCount('hs', 1)">+</button>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div>Bradford Pear Trees</div>
+      <div class="counter">
+        <button onclick="updateCount('bp', -1)">-</button>
+        <span id="cnt-bp">0</span>
+        <button onclick="updateCount('bp', 1)">+</button>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div>Garlic Mustard Zones</div>
+      <div class="counter">
+        <button onclick="updateCount('gm', -1)">-</button>
+        <span id="cnt-gm">0</span>
+        <button onclick="updateCount('gm', 1)">+</button>
+      </div>
+    </div>
+    
+    <button class="btn" style="width:100%; margin-top:1rem; text-align:center;" onclick="exportJSON()">Export JSON</button>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchTab(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Carousel
+    let currentCard = 0;
+    const cards = document.querySelectorAll('.card');
+    
+    function moveCard(dir) {
+      currentCard += dir;
+      if(currentCard < 0) currentCard = cards.length - 1;
+      if(currentCard >= cards.length) currentCard = 0;
+      
+      cards.forEach((card, index) => {
+        card.style.transform = `translateX(${(index - currentCard) * 100}%)`;
+      });
+    }
+
+    // State & Counters
+    const state = JSON.parse(localStorage.getItem('invasives_list')) || { hs: 0, bp: 0, gm: 0 };
+    
+    function renderCounts() {
+      document.getElementById('cnt-hs').innerText = state.hs;
+      document.getElementById('cnt-bp').innerText = state.bp;
+      document.getElementById('cnt-gm').innerText = state.gm;
+    }
+    
+    function updateCount(key, val) {
+      state[key] = Math.max(0, state[key] + val);
+      localStorage.setItem('invasives_list', JSON.stringify(state));
+      renderCounts();
+    }
+    
+    function exportJSON() {
+      const data = {
+        timestamp: new Date().toISOString(),
+        site: "TBD",
+        findings: {
+          honeysuckle_patches: state.hs,
+          bradford_pears: state.bp,
+          garlic_mustard_zones: state.gm
+        }
+      };
+      navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => alert("Copied to clipboard!"));
+    }
+    
+    renderCounts();
+  </script>
+</body>
+</html>
