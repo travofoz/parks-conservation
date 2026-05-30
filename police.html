@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Police Protocol | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-gold: #fbbf24;
+      --accent-red: #f87171;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+    }
+    
+    .btn {
+      padding: 0.5rem 1rem; background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green); color: var(--accent-green);
+      border-radius: 8px; text-decoration: none; cursor: pointer;
+    }
+
+    /* Flowchart Grid */
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .node {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+    }
+    
+    .node:hover {
+      background: rgba(255,255,255,0.05);
+      transform: scale(1.02);
+    }
+
+    .node-green { border-color: var(--accent-green); box-shadow: 0 0 15px rgba(74,222,128,0.2); }
+    .node-yellow { border-color: var(--accent-gold); box-shadow: 0 0 15px rgba(251,191,36,0.2); }
+    .node-red { border-color: var(--accent-red); box-shadow: 0 0 15px rgba(248,113,113,0.2); }
+
+    .node h3 { margin-bottom: 0.5rem; }
+    
+    /* Arrows */
+    .arrow-down {
+      width: 2px;
+      height: 30px;
+      background: var(--border);
+      position: relative;
+    }
+    .arrow-down::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: -4px;
+      border-width: 5px 5px 0;
+      border-style: solid;
+      border-color: var(--border) transparent transparent transparent;
+    }
+
+    /* Split path */
+    .split {
+      display: flex;
+      gap: 2rem;
+      width: 100%;
+      justify-content: center;
+    }
+    
+    @media (max-width: 768px) {
+      .split { flex-direction: column; align-items: center; }
+    }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      min-height: 200px;
+    }
+    
+    .detail-panel h2 { color: var(--accent-green); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Police Protocol: Notice & Referral</h1>
+    <a href="hub.html" class="btn">Back to Hub</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 2rem;">
+    
+    <!-- Left: Flowchart -->
+    <div class="flowchart">
+      
+      <div class="node" onclick="showDetail('start')">
+        <h3>1. Officer Encounters Camp</h3>
+        <p style="font-size:0.8rem; color:var(--text-secondary)">Routine patrol or 311 complaint response.</p>
+      </div>
+      
+      <div class="arrow-down"></div>
+      
+      <div class="node" onclick="showDetail('check')">
+        <h3>2. Check Stewardship Status</h3>
+        <p style="font-size:0.8rem; color:var(--text-secondary)">Verify if location is a registered conservation site.</p>
+      </div>
+
+      <div class="arrow-down"></div>
+
+      <div class="split">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="node node-green" onclick="showDetail('green')">
+            <h3 style="color:var(--accent-green)">Active Steward</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary)">Site is clean. Hours are logged.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="node node-yellow" onclick="showDetail('yellow')">
+            <h3 style="color:var(--accent-gold)">Missed Obligations</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary)">Trash buildup or missed hours.</p>
+          </div>
+        </div>
+        
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="node node-red" onclick="showDetail('red')">
+            <h3 style="color:var(--accent-red)">Safety Emergency</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary)">Violence, large fires, biohazards.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: Details -->
+    <div>
+      <div class="detail-panel" id="panel">
+        <h2>Click a node to view protocol</h2>
+        <p style="color:var(--text-secondary)">Select a step in the flowchart to view officer talking points and the required escalation steps.</p>
+      </div>
+      
+      <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px;">
+        <h3 style="color: var(--accent-gold); margin-bottom: 0.5rem;">Dutch's Brief</h3>
+        <p style="font-size: 0.9rem; font-style: italic;">"I can get them to clean up or get them cleaned out. I'm of the streets."</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-secondary);">This program relies on peer-led street outreach. Official police presence should remain the final, reluctant step on the escalation ladder.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const details = {
+      start: {
+        title: "1. Initial Encounter",
+        body: "<ul><li style='margin-bottom:0.5rem'><strong>Goal:</strong> De-escalation and assessment.</li><li style='margin-bottom:0.5rem'><strong>Action:</strong> Officer identifies camp presence and runs location against the Stewardship Registry.</li><li style='margin-bottom:0.5rem'><strong>Talking Point:</strong> <em>'Just doing a welfare check. Are you connected with the Parks Conservation team?'</em></li></ul>"
+      },
+      check: {
+        title: "2. Status Verification",
+        body: "<ul><li style='margin-bottom:0.5rem'><strong>Goal:</strong> Determine enforcement posture.</li><li style='margin-bottom:0.5rem'><strong>Action:</strong> Dispatch or Sprawlmap confirms if the camp is an active, registered steward site.</li><li style='margin-bottom:0.5rem'>If YES → Proceed to Active Steward.</li><li>If NO → Provide program referral info and standard city 72-hour notice.</li></ul>"
+      },
+      green: {
+        title: "Active Steward (Green)",
+        body: "<ul><li style='margin-bottom:0.5rem'><strong>Condition:</strong> Camp is tidy. No major complaints. Participant is logging conservation hours.</li><li style='margin-bottom:0.5rem'><strong>Action:</strong> <strong>NO ARREST. NO SWEEP.</strong></li><li style='margin-bottom:0.5rem'><strong>Talking Point:</strong> <em>'Site looks good. Thanks for keeping the invasives cut back. Have a good day.'</em></li></ul>"
+      },
+      yellow: {
+        title: "Missed Obligations (Yellow)",
+        body: "<ul><li style='margin-bottom:0.5rem'><strong>Condition:</strong> Trash buildup, minor fire violations, or missing community service hours.</li><li style='margin-bottom:0.5rem'><strong>Action:</strong> Officer issues a 'Referral Notice' (NOT a citation). Notifies Dutch / Outreach Team for a peer intervention.</li><li style='margin-bottom:0.5rem'><strong>Talking Point:</strong> <em>'The stewardship agreement requires the trash to be bagged. I'm having outreach come by tomorrow to help you get it sorted.'</em></li></ul>"
+      },
+      red: {
+        title: "Safety Emergency (Red)",
+        body: "<ul><li style='margin-bottom:0.5rem'><strong>Condition:</strong> Active violence, uncontrolled massive fires, severe biohazards.</li><li style='margin-bottom:0.5rem'><strong>Action:</strong> Standard police procedures apply. Stewardship agreement is voided.</li><li style='margin-bottom:0.5rem'><strong>Note:</strong> This is the only scenario where immediate enforcement/arrest supersedes the program.</li></ul>"
+      }
+    };
+
+    function showDetail(key) {
+      const panel = document.getElementById('panel');
+      const data = details[key];
+      panel.innerHTML = `
+        <h2 style="color: ${key === 'green' ? 'var(--accent-green)' : key === 'yellow' ? 'var(--accent-gold)' : key === 'red' ? 'var(--accent-red)' : 'var(--accent-green)'}">${data.title}</h2>
+        ${data.body}
+      `;
+    }
+  </script>
+</body>
+</html>

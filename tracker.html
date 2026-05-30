@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Tracker | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+    }
+    
+    .btn {
+      padding: 0.5rem 1rem; background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green); color: var(--accent-green);
+      border-radius: 8px; text-decoration: none; cursor: pointer; font-weight:600;
+    }
+    .btn:hover { background: var(--accent-green); color: var(--bg-primary); }
+
+    .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    
+    .card {
+      background: var(--bg-card); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;
+    }
+    .card h2 { color: var(--accent-green); margin-bottom: 1rem; font-size: 1.25rem; }
+
+    /* Form */
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: 0.25rem; color: var(--text-secondary); font-size: 0.9rem; }
+    input, select {
+      width: 100%; padding: 0.75rem; background: var(--bg-secondary);
+      border: 1px solid var(--border); color: white; border-radius: 4px; font-family: inherit;
+    }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; }
+    td { font-size: 0.9rem; }
+    
+    .tag { padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; background: rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Conservation Tracker</h1>
+    <div>
+      <button class="btn" onclick="exportData()">Export Data</button>
+      <a href="hub.html" class="btn" style="margin-left:0.5rem">Hub</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Log Form -->
+    <div class="card">
+      <h2>Log Hours</h2>
+      
+      <div class="form-group">
+        <label>Participant Name</label>
+        <input type="text" id="f-name" placeholder="John D.">
+      </div>
+      
+      <div class="form-group">
+        <label>Park / Sprawlmap Parcel ID</label>
+        <input type="text" id="f-site" placeholder="e.g. Goodale Park / 010-012345">
+      </div>
+      
+      <div class="form-group">
+        <label>Hours Worked</label>
+        <input type="number" id="f-hours" min="1" max="10" value="4">
+      </div>
+      
+      <div class="form-group">
+        <label>Task Type</label>
+        <select id="f-task">
+          <option>Invasive Removal (Honeysuckle)</option>
+          <option>Native Planting</option>
+          <option>Trash / Debris Cleanup</option>
+          <option>Camp Maintenance</option>
+        </select>
+      </div>
+      
+      <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="logHours()">Submit Log</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Activity Log</h2>
+        <span style="color:var(--text-secondary); font-size:0.9rem;">Total Hrs: <strong id="t-hrs" style="color:var(--accent-green)">0</strong></span>
+      </div>
+      
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Site</th>
+              <th>Task</th>
+              <th>Hrs</th>
+            </tr>
+          </thead>
+          <tbody id="log-table">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      
+      <div style="text-align: center; margin-top: 2rem;">
+        <button class="btn" style="background:transparent; border-color:#555; color:#aaa" onclick="clearData()">Clear Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let logs = JSON.parse(localStorage.getItem('conservation_logs')) || [];
+
+    function renderLogs() {
+      const tbody = document.getElementById('log-table');
+      tbody.innerHTML = '';
+      let total = 0;
+
+      // Reverse so newest is top
+      [...logs].reverse().forEach(log => {
+        total += parseInt(log.hours);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${log.date}</td>
+          <td>${log.name}</td>
+          <td>${log.site}</td>
+          <td><span class="tag">${log.task}</span></td>
+          <td><strong>${log.hours}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('t-hrs').innerText = total;
+    }
+
+    function logHours() {
+      const name = document.getElementById('f-name').value;
+      const site = document.getElementById('f-site').value;
+      const hours = document.getElementById('f-hours').value;
+      const task = document.getElementById('f-task').value;
+
+      if(!name || !site) { alert("Name and Site required."); return; }
+
+      const dateStr = new Date().toISOString().split('T')[0];
+
+      logs.push({
+        date: dateStr,
+        name: name,
+        site: site,
+        hours: hours,
+        task: task
+      });
+
+      localStorage.setItem('conservation_logs', JSON.stringify(logs));
+      renderLogs();
+      
+      // Clear form
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-site').value = '';
+    }
+
+    function clearData() {
+      if(confirm("Clear all logs?")) {
+        logs = [];
+        localStorage.removeItem('conservation_logs');
+        renderLogs();
+      }
+    }
+
+    function exportData() {
+      if(logs.length === 0) { alert("No data to export."); return; }
+      
+      // JSON
+      const json = JSON.stringify(logs, null, 2);
+      
+      // CSV
+      let csv = "Date,Name,Site,Task,Hours\n";
+      logs.forEach(l => {
+        csv += `${l.date},"${l.name}","${l.site}","${l.task}",${l.hours}\n`;
+      });
+      
+      navigator.clipboard.writeText(json).then(() => {
+        alert("JSON Data copied to clipboard!\n\nUse a desktop device to download proper CSVs in production.");
+      });
+    }
+
+    // Init
+    if(logs.length === 0) {
+      // Add some fake data for the demo
+      logs.push({date: "2026-06-01", name: "Dutch", site: "Goodale Park", hours: "6", task: "Trash / Debris Cleanup"});
+      logs.push({date: "2026-06-02", name: "Travis", site: "Scioto Audubon", hours: "4", task: "Invasive Removal (Honeysuckle)"});
+      localStorage.setItem('conservation_logs', JSON.stringify(logs));
+    }
+    renderLogs();
+  </script>
+</body>
+</html>
