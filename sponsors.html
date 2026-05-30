@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsor Workshop | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-gold: #fbbf24;
+      --accent-blue: #60a5fa;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    
+    .header h1 {
+      color: var(--accent-gold);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    
+    .card h2 {
+      margin-bottom: 1.5rem;
+      color: var(--accent-green);
+    }
+    
+    /* Controls */
+    .control-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--accent-green);
+    }
+    
+    select {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    
+    /* Result Display */
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .result-row:last-child { border-bottom: none; }
+    
+    .result-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    
+    .total-val {
+      font-size: 2rem;
+      color: var(--accent-gold);
+      margin-top: 1rem;
+      text-align: right;
+      font-weight: 800;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--accent-green); color: var(--bg-primary); }
+    
+    .btn-secondary {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(251,191,36,0.1);
+    }
+    .btn-secondary:hover { background: var(--accent-gold); color: var(--bg-primary); }
+    
+    /* Sponsor Roster */
+    .roster-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      border-left: 4px solid var(--accent-green);
+    }
+    
+    /* Utilities */
+    .mt-2 { margin-top: 2rem; }
+    .flex-header { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="flex-header">
+      <h1>Sponsor ROI Workshop</h1>
+      <a href="hub.html" class="btn">Back to Hub</a>
+    </div>
+    <p>Live calculation of corporate and community impact. <em>Based on $34/ton carbon credit estimates and Columbus Parks baseline data.</em></p>
+  </div>
+
+  <div class="grid">
+    <!-- Left Col: Controls -->
+    <div>
+      <div class="card">
+        <h2>Program Inputs</h2>
+        
+        <div class="control-group">
+          <label><span>Acres of Invasives Cleared</span> <span id="val-acres">10</span></label>
+          <input type="range" id="in-acres" min="1" max="100" value="10">
+        </div>
+        
+        <div class="control-group">
+          <label><span>Volunteer Hours/Week</span> <span id="val-hours">40</span></label>
+          <input type="range" id="in-hours" min="10" max="200" step="10" value="40">
+        </div>
+        
+        <div class="control-group">
+          <label><span>Average Hourly Labor Value</span> <span id="val-rate">$20</span></label>
+          <input type="range" id="in-rate" min="15" max="35" value="20">
+        </div>
+        
+        <div class="control-group">
+          <label><span>New Trees Planted</span> <span id="val-trees">500</span></label>
+          <input type="range" id="in-trees" min="100" max="5000" step="100" value="500">
+        </div>
+
+        <div class="control-group mt-2">
+          <label>Tax Scenario</label>
+          <select id="in-tax">
+            <option value="0.21">C-Corp (21% deduction)</option>
+            <option value="0.37">Individual / S-Corp (Max 37%)</option>
+            <option value="0.00">No Deduction (Gov/Foundation)</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="card mt-2">
+        <div class="flex-header" style="margin-bottom: 1.5rem;">
+          <h2 style="margin:0;">Sponsor Roster</h2>
+          <button class="btn btn-secondary" onclick="addSponsor()">+ Add</button>
+        </div>
+        <div id="roster-list">
+          <div class="roster-item" style="border-color: var(--accent-gold);">
+            <div>
+              <strong>PlugPuppy LLC</strong><br>
+              <small style="color:var(--text-secondary)">Founding Sponsor ($10,000)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Col: Outputs -->
+    <div>
+      <div class="card">
+        <h2>Return on Investment</h2>
+        
+        <div class="result-row">
+          <span>Equivalent Labor Value Generated</span>
+          <span class="result-val" id="out-labor">$0</span>
+        </div>
+        
+        <div class="result-row">
+          <span>City Savings (Invasive Removal @ $3k/ac)</span>
+          <span class="result-val" id="out-savings">$0</span>
+        </div>
+        
+        <div class="result-row">
+          <span>Est. Lifetime Carbon Revenue ($34/ton)</span>
+          <span class="result-val" id="out-carbon">$0</span>
+        </div>
+        
+        <div class="result-row">
+          <span>PR Impressions (Estimated)</span>
+          <span class="result-val" id="out-pr">0</span>
+        </div>
+        
+        <div class="result-row">
+          <span>Est. Tax Deduction Savings</span>
+          <span class="result-val" id="out-tax">$0</span>
+        </div>
+        
+        <div style="margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <span style="color:var(--text-secondary); text-transform:uppercase; font-size:0.8rem; letter-spacing:1px;">Total Ecosystem Value Created</span>
+          <div class="total-val" id="out-total">$0</div>
+        </div>
+        
+        <div class="mt-2" style="display:flex; gap:1rem; justify-content: flex-end;">
+          <button class="btn" onclick="exportJSON()">Copy as JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    const inputs = {
+      acres: 10,
+      hours: 40,
+      rate: 20,
+      trees: 500,
+      taxRate: 0.21,
+      sponsorshipTotal: 10000 // Starting with PlugPuppy
+    };
+    
+    // Elements
+    const els = {
+      inAcres: document.getElementById('in-acres'),
+      valAcres: document.getElementById('val-acres'),
+      inHours: document.getElementById('in-hours'),
+      valHours: document.getElementById('val-hours'),
+      inRate: document.getElementById('in-rate'),
+      valRate: document.getElementById('val-rate'),
+      inTrees: document.getElementById('in-trees'),
+      valTrees: document.getElementById('val-trees'),
+      inTax: document.getElementById('in-tax'),
+      
+      outLabor: document.getElementById('out-labor'),
+      outSavings: document.getElementById('out-savings'),
+      outCarbon: document.getElementById('out-carbon'),
+      outPr: document.getElementById('out-pr'),
+      outTax: document.getElementById('out-tax'),
+      outTotal: document.getElementById('out-total')
+    };
+    
+    // Constants from research
+    const INVASIVE_REMOVAL_COST_PER_ACRE = 3000; // avg
+    const CARBON_CREDIT_PRICE = 34; // CFC estimate
+    const CARBON_PER_1000_TREES = 1800; // tons lifetime
+    const PR_MULTIPLIER = 250; // impressions per dollar
+
+    // Calculate & Render
+    function update() {
+      // Read
+      inputs.acres = parseInt(els.inAcres.value);
+      inputs.hours = parseInt(els.inHours.value);
+      inputs.rate = parseInt(els.inRate.value);
+      inputs.trees = parseInt(els.inTrees.value);
+      inputs.taxRate = parseFloat(els.inTax.value);
+      
+      // Update UI labels
+      els.valAcres.innerText = inputs.acres;
+      els.valHours.innerText = inputs.hours;
+      els.valRate.innerText = '$' + inputs.rate;
+      els.valTrees.innerText = inputs.trees;
+      
+      // Math
+      const laborValue = inputs.hours * inputs.rate * 52; // annualized
+      const citySavings = inputs.acres * INVASIVE_REMOVAL_COST_PER_ACRE;
+      const carbonTons = (inputs.trees / 1000) * CARBON_PER_1000_TREES;
+      const carbonRev = carbonTons * CARBON_CREDIT_PRICE;
+      const prImpressions = inputs.sponsorshipTotal * PR_MULTIPLIER;
+      const taxSavings = inputs.sponsorshipTotal * inputs.taxRate;
+      
+      const ecosystemValue = laborValue + citySavings + carbonRev;
+      
+      // Render
+      els.outLabor.innerText = '$' + laborValue.toLocaleString();
+      els.outSavings.innerText = '$' + citySavings.toLocaleString();
+      els.outCarbon.innerText = '$' + Math.round(carbonRev).toLocaleString();
+      els.outPr.innerText = prImpressions.toLocaleString() + '+';
+      els.outTax.innerText = '$' + Math.round(taxSavings).toLocaleString();
+      els.outTotal.innerText = '$' + Math.round(ecosystemValue).toLocaleString();
+    }
+    
+    // Listeners
+    ['inAcres', 'inHours', 'inRate', 'inTrees', 'inTax'].forEach(key => {
+      els[key].addEventListener('input', update);
+    });
+    
+    // Roster logic
+    function addSponsor() {
+      const tiers = [
+        {name: "Sapling", val: 500},
+        {name: "Understory", val: 2500},
+        {name: "Canopy", val: 10000}
+      ];
+      const tier = tiers[Math.floor(Math.random()*tiers.length)];
+      
+      inputs.sponsorshipTotal += tier.val;
+      
+      const list = document.getElementById('roster-list');
+      const div = document.createElement('div');
+      div.className = 'roster-item';
+      div.innerHTML = `
+        <div>
+          <strong>New Sponsor</strong><br>
+          <small style="color:var(--text-secondary)">${tier.name} ($${tier.val.toLocaleString()})</small>
+        </div>
+      `;
+      list.appendChild(div);
+      update();
+    }
+    
+    // Export
+    function exportJSON() {
+      const data = {
+        timestamp: new Date().toISOString(),
+        inputs: inputs,
+        calculated: {
+          totalValue: document.getElementById('out-total').innerText,
+          taxSavings: document.getElementById('out-tax').innerText
+        }
+      };
+      navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => {
+        alert("Copied to clipboard!\n\n" + JSON.stringify(data, null, 2));
+      });
+    }
+
+    // Init
+    update();
+  </script>
+</body>
+</html>

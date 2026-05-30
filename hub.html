@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parks Conservation × Homeless Outreach</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-gold: #fbbf24;
+      --accent-blue: #60a5fa;
+      --accent-red: #f87171;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, rgba(10,15,13,0.9), rgba(18,26,22,0.8)), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%230a0f0d"/><path d="M0 100 L20 60 L40 80 L60 40 L80 70 L100 30 L100 100 Z" fill="%23121a16"/></svg>') bottom/cover;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at center, rgba(74,222,128,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, var(--text-primary), var(--accent-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+
+    /* Stats */
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      min-width: 200px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+    }
+
+    /* Navigation */
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem 1rem;
+      background: var(--bg-secondary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(74,222,128,0.1);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-green);
+      color: var(--bg-primary);
+      border-color: var(--accent-green);
+    }
+
+    /* Content Area */
+    .content-area {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      margin-bottom: 2rem;
+    }
+
+    .card h2 {
+      font-size: 1.75rem;
+      color: var(--accent-green);
+      margin-bottom: 1rem;
+    }
+    
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      background: rgba(18,26,22,0.6);
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .accordion-header:hover {
+      background: rgba(74,222,128,0.1);
+    }
+
+    .accordion-content {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .accordion-item.open .accordion-content {
+      padding: 1.5rem;
+      max-height: 500px;
+    }
+
+    /* SVG Diagram */
+    .diagram-container {
+      width: 100%;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    
+    .btn-link {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-link:hover {
+      background: var(--accent-green);
+      color: var(--bg-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Columbus Parks Conservation</h1>
+    <p>Trading enforcement overhead for stewardship accountability. A dignified off-ramp that restores 14,000+ acres of city parks.</p>
+    
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-acres">0</div>
+        <div class="stat-label">Park Acres</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-budget">$0M</div>
+        <div class="stat-label">Rec & Parks Budget</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-cost">$0k</div>
+        <div class="stat-label">Camp Remediation ('24-'26)</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-btn active" data-tab="pitch">The Pitch</button>
+    <button class="nav-btn" data-tab="team">The Team</button>
+    <button class="nav-btn" data-tab="agenda">Agenda</button>
+    <button class="nav-btn" data-tab="sprawlmap">Sprawlmap</button>
+    <button class="nav-btn" data-tab="sponsors">Sponsors</button>
+  </nav>
+
+  <main class="content-area">
+    
+    <!-- PITCH TAB -->
+    <div id="pitch" class="tab-content active">
+      <div class="card">
+        <h2>The Core Proposition</h2>
+        <p>Columbus spent over $462,000 on encampment remediations since 2024, yet the unsheltered population grew by 43% to 651 individuals. Meanwhile, invasive species like Bush Honeysuckle cost up to $5,000 per acre to remove, straining the city's $79.6M Rec & Parks budget.</p>
+        <br>
+        <p><strong>The Solution:</strong> Formalize a stewardship program. Unhoused individuals residing in or near parks perform verified conservation work (invasive removal, native planting, trash cleanup). In exchange, they receive relaxed enforcement (a "look the other way" agreement) and earn SNAP-eligible community service hours (80 hrs/mo required by ABAWD).</p>
+        
+        <div class="diagram-container">
+          <svg width="100%" max-width="600" height="300" viewBox="0 0 600 300">
+            <!-- Triad Diagram -->
+            <circle cx="300" cy="150" r="120" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,5"/>
+            
+            <!-- Nodes -->
+            <g transform="translate(300, 40)">
+              <rect x="-60" y="-25" width="120" height="50" rx="10" fill="var(--bg-secondary)" stroke="var(--accent-green)" stroke-width="2"/>
+              <text x="0" y="5" font-family="Inter" font-size="16" fill="var(--text-primary)" text-anchor="middle" font-weight="600">Parks Dept</text>
+            </g>
+            <g transform="translate(180, 240)">
+              <rect x="-60" y="-25" width="120" height="50" rx="10" fill="var(--bg-secondary)" stroke="var(--accent-gold)" stroke-width="2"/>
+              <text x="0" y="5" font-family="Inter" font-size="16" fill="var(--text-primary)" text-anchor="middle" font-weight="600">Residents</text>
+            </g>
+            <g transform="translate(420, 240)">
+              <rect x="-60" y="-25" width="120" height="50" rx="10" fill="var(--bg-secondary)" stroke="var(--accent-blue)" stroke-width="2"/>
+              <text x="0" y="5" font-family="Inter" font-size="16" fill="var(--text-primary)" text-anchor="middle" font-weight="600">The City</text>
+            </g>
+            
+            <!-- Connections -->
+            <path d="M 280 65 L 200 215" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="200" y="140" fill="var(--text-secondary)" font-size="12">Labor & Habitat</text>
+            
+            <path d="M 240 240 L 360 240" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="300" y="230" fill="var(--text-secondary)" font-size="12" text-anchor="middle">Political Cover</text>
+            
+            <path d="M 400 215 L 320 65" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="390" y="140" fill="var(--text-secondary)" font-size="12" text-anchor="middle">Reduced Complaints</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM TAB -->
+    <div id="team" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Travis</h2>
+          <h3 style="color:var(--text-secondary); margin-top:0;">Principal Engineer & Architect</h3>
+          <p>47-year-old CTO based in Columbus, OH. Creator of <a href="https://travofoz.github.io/sprawlmap" style="color:var(--accent-green)">Sprawlmap</a>. Bringing direct lived experience of housing instability to engineer a technical and logistical solution that serves both the city and its vulnerable residents.</p>
+          <h3>Role</h3>
+          <p>Technical architecture, data integration (OSM, City MapServer, 311 APIs), program tracking, and logistics.</p>
+        </div>
+        <div class="card">
+          <h2>Dutch</h2>
+          <h3 style="color:var(--text-secondary); margin-top:0;">Street Outreach & Liaison</h3>
+          <p>Veteran of the streets with deep connections to the unhoused community. Acts as the critical bridge between official channels and the woods. Operates on a faith-based/spiritual partnership model.</p>
+          <h3>Role</h3>
+          <p>"I can get the people living in the woods to clean up or get them cleaned out. I'm of the streets." Enforcing the gray-area stewardship agreements on the ground.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENDA TAB -->
+    <div id="agenda" class="tab-content">
+      <div class="card">
+        <h2>Meeting Agenda (June 11th)</h2>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">1. Introductions & The Vision <span style="font-size:1.2rem">+</span></div>
+          <div class="accordion-content">
+            <p>Overview of the PlugPuppy LLC initiative, Travis & Dutch's backgrounds, and the core concept of trading enforcement for stewardship.</p>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">2. Invasive Species Removal <span style="font-size:1.2rem">+</span></div>
+          <div class="accordion-content">
+            <p>Targeting Bush Honeysuckle, Bradford Pear, and Garlic Mustard. Addressing the $1.5k-$5k/acre professional removal costs with organized volunteer labor.</p>
+            <a href="invasives.html" class="btn-link">View Invasive ID Guide</a>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">3. Native Tree Promotion <span style="font-size:1.2rem">+</span></div>
+          <div class="accordion-content">
+            <p>Reforestation strategy utilizing Sycamore, Tulip Poplar, Bur Oak, and Pawpaw. Projecting 10-year carbon capture and biodiversity impact.</p>
+            <a href="trees.html" class="btn-link">Open Tree Planner</a>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">4. Homeless Woods Conservation Education <span style="font-size:1.2rem">+</span></div>
+          <div class="accordion-content">
+            <p>Addressing immediate risks: Trash, Human Waste, Fire, Harm Reduction. Distributing educational materials and establishing standard operating procedures.</p>
+            <a href="stewardship.html" class="btn-link">View Education Cards</a>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header">5. Legal & Enforcement Framework <span style="font-size:1.2rem">+</span></div>
+          <div class="accordion-content">
+            <p>Navigating ORC § 2305.38 (Volunteer Immunity), SNAP ABAWD hour tracking, and establishing a "Notice and Referral" police protocol instead of immediate displacement.</p>
+            <a href="legal.html" class="btn-link" style="margin-right:0.5rem">Legal Framework</a>
+            <a href="police.html" class="btn-link">Police Protocol</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SPRAWLMAP TAB -->
+    <div id="sprawlmap" class="tab-content">
+      <div class="card">
+        <h2>Sprawlmap Integration</h2>
+        <p>A humanitarian field tool built for Columbus. Identifies public/city-owned land (LUC codes 600-699, specifically 640 Municipal and 660 Metro Parks) to overlay 311 complaint data, code enforcement, and nearby resources.</p>
+        <div style="margin-top: 2rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; height: 500px; position: relative;">
+          <!-- Fallback or actual iframe -->
+          <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+             <h3 style="color:var(--text-secondary)">Sprawlmap Interface</h3>
+             <p>Live map integration goes here.</p>
+             <a href="https://travofoz.github.io/sprawlmap" target="_blank" class="btn-link">Launch Full App</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPONSORS TAB -->
+    <div id="sponsors" class="tab-content">
+      <div class="card">
+        <h2>Sponsors & Funding</h2>
+        <p>This initiative requires private-public partnership to cover equipment, seedlings, and logistics.</p>
+        
+        <div style="margin-top:2rem; padding: 2rem; background: rgba(251, 191, 36, 0.1); border: 1px solid var(--accent-gold); border-radius: 12px; display:inline-block;">
+          <h3 style="color: var(--accent-gold); margin-top:0;">PlugPuppy LLC</h3>
+          <p style="margin-bottom:0.5rem"><strong>Founding Sponsor</strong></p>
+          <p>Freelance development studio providing initial seed funding, technology architecture, and project management.</p>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+          <a href="sponsors.html" class="btn-link">Open Sponsor ROI Workshop</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.nav-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Accordion logic
+    const accordions = document.querySelectorAll('.accordion-header');
+    accordions.forEach(acc => {
+      acc.addEventListener('click', () => {
+        const item = acc.parentElement;
+        item.classList.toggle('open');
+        const sign = acc.querySelector('span');
+        sign.textContent = item.classList.contains('open') ? '-' : '+';
+      });
+    });
+
+    // Animate stats
+    function animateValue(id, start, end, duration, prefix = '', suffix = '') {
+      const obj = document.getElementById(id);
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const current = Math.floor(progress * (end - start) + start);
+        obj.innerHTML = prefix + current.toLocaleString() + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          // Final format
+          if(id === 'stat-budget') obj.innerHTML = '$' + (end/1000000).toFixed(1) + 'M';
+          if(id === 'stat-cost') obj.innerHTML = '$' + Math.floor(end/1000) + 'k';
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    // Trigger animations on load
+    window.addEventListener('DOMContentLoaded', () => {
+      animateValue("stat-acres", 0, 14000, 2000, '', '+');
+      animateValue("stat-budget", 0, 79600000, 2000);
+      animateValue("stat-cost", 0, 462828, 2000);
+    });
+  </script>
+</body>
+</html>
