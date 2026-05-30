@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native Tree Planner | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-gold: #fbbf24;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+      
+      /* Tree Colors */
+      --c-oak: #8B5A2B;
+      --c-pawpaw: #9ACD32;
+      --c-sycamore: #EEDD82;
+      --c-redbud: #DDA0DD;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header h1 {
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    
+    /* Sliders */
+    .tree-row {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      border-left: 4px solid var(--border);
+    }
+    
+    .tree-row[data-tree="oak"] { border-left-color: var(--c-oak); }
+    .tree-row[data-tree="pawpaw"] { border-left-color: var(--c-pawpaw); }
+    .tree-row[data-tree="sycamore"] { border-left-color: var(--c-sycamore); }
+    .tree-row[data-tree="redbud"] { border-left-color: var(--c-redbud); }
+    
+    .tree-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    input[type=range] {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    
+    /* Pawpaw special */
+    .pawpaw-card {
+      background: linear-gradient(135deg, rgba(154,205,50,0.1), rgba(0,0,0,0.2));
+      border: 1px solid rgba(154,205,50,0.3);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+    }
+    
+    .pawpaw-card h3 { color: var(--c-pawpaw); margin-bottom: 0.5rem; }
+    
+    /* Charts */
+    .chart-container {
+      margin-top: 2rem;
+      height: 200px;
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    
+    .bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.3s ease;
+      position: relative;
+      min-height: 10px;
+    }
+    
+    .bar span {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .bar-label {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Stats */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 1.1rem;
+    }
+    .stat-val { font-weight: 800; color: var(--accent-gold); }
+    
+    /* Buttons */
+    .btn {
+      padding: 0.75rem 1.5rem;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: var(--accent-green); color: var(--bg-primary); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h1>Native Tree Planner</h1>
+      <p>Interactive species mix for Columbus Phase 1 planting.</p>
+    </div>
+    <a href="hub.html" class="btn">Back to Hub</a>
+  </div>
+
+  <div class="grid">
+    <!-- Sliders -->
+    <div class="card">
+      <h2 style="color:var(--accent-green); margin-bottom: 1rem;">Species Mix (Total 1,000 Trees)</h2>
+      
+      <div class="tree-row" data-tree="sycamore">
+        <div class="tree-header">
+          <span>American Sycamore (Fast Growth)</span>
+          <span id="lbl-sycamore">25%</span>
+        </div>
+        <small style="color:var(--text-secondary)">High carbon capture early. Riparian zones.</small>
+        <input type="range" id="val-sycamore" class="tree-slider" value="25" min="0" max="100">
+      </div>
+      
+      <div class="tree-row" data-tree="oak">
+        <div class="tree-header">
+          <span>Bur Oak (Slow Growth)</span>
+          <span id="lbl-oak">25%</span>
+        </div>
+        <small style="color:var(--text-secondary)">Massive mature carbon sink. Very long-lived.</small>
+        <input type="range" id="val-oak" class="tree-slider" value="25" min="0" max="100">
+      </div>
+      
+      <div class="tree-row" data-tree="pawpaw">
+        <div class="tree-header">
+          <span>Pawpaw (Understory)</span>
+          <span id="lbl-pawpaw">25%</span>
+        </div>
+        <small style="color:var(--text-secondary)">Shade tolerant. High biodiversity impact.</small>
+        <input type="range" id="val-pawpaw" class="tree-slider" value="25" min="0" max="100">
+      </div>
+      
+      <div class="tree-row" data-tree="redbud">
+        <div class="tree-header">
+          <span>Eastern Redbud (Understory)</span>
+          <span id="lbl-redbud">25%</span>
+        </div>
+        <small style="color:var(--text-secondary)">Early spring bloom. Great for urban edges.</small>
+        <input type="range" id="val-redbud" class="tree-slider" value="25" min="0" max="100">
+      </div>
+
+      <div class="pawpaw-card">
+        <h3>Why Pawpaw? (The Sleeper Pick)</h3>
+        <p>Native to Ohio, the Pawpaw (Asimina triloba) thrives in the shade of larger trees. It produces North America's largest edible indigenous fruit, suffers almost no pest pressure, and provides a unique community harvesting opportunity that builds local stewardship.</p>
+      </div>
+    </div>
+
+    <!-- Outputs -->
+    <div class="card">
+      <h2 style="color:var(--accent-green); margin-bottom: 1rem;">Live Projections</h2>
+      
+      <div class="stat-row">
+        <span>Total Sapling Cost (@ $2/ea)</span>
+        <span class="stat-val" id="out-cost">$2,000</span>
+      </div>
+      <div class="stat-row">
+        <span>10-Yr Carbon Est. (Tons)</span>
+        <span class="stat-val" id="out-carbon">0</span>
+      </div>
+      <div class="stat-row">
+        <span>Biodiversity Index (0-10)</span>
+        <span class="stat-val" id="out-bio">0.0</span>
+      </div>
+
+      <h3 style="margin-top:2rem; color:var(--text-secondary)">Canopy Distribution</h3>
+      
+      <div class="chart-container">
+        <div style="display:flex; flex-direction:column; flex:1; height:100%; justify-content:flex-end;">
+          <div class="bar" id="bar-sycamore" style="background:var(--c-sycamore); height:25%">
+            <span id="bar-lbl-s">250</span>
+          </div>
+          <div class="bar-label">Sycamore</div>
+        </div>
+        <div style="display:flex; flex-direction:column; flex:1; height:100%; justify-content:flex-end;">
+          <div class="bar" id="bar-oak" style="background:var(--c-oak); height:25%">
+            <span id="bar-lbl-o">250</span>
+          </div>
+          <div class="bar-label">Oak</div>
+        </div>
+        <div style="display:flex; flex-direction:column; flex:1; height:100%; justify-content:flex-end;">
+          <div class="bar" id="bar-pawpaw" style="background:var(--c-pawpaw); height:25%">
+            <span id="bar-lbl-p">250</span>
+          </div>
+          <div class="bar-label">Pawpaw</div>
+        </div>
+        <div style="display:flex; flex-direction:column; flex:1; height:100%; justify-content:flex-end;">
+          <div class="bar" id="bar-redbud" style="background:var(--c-redbud); height:25%">
+            <span id="bar-lbl-r">250</span>
+          </div>
+          <div class="bar-label">Redbud</div>
+        </div>
+      </div>
+      
+      <div style="margin-top:2rem; text-align:right;">
+        <button class="btn" onclick="exportJSON()">Copy Config as JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sliders = document.querySelectorAll('.tree-slider');
+    
+    // Carbon multipliers (estimated tons per tree over 10 yrs)
+    const carbonMultipliers = {
+      sycamore: 0.8,
+      oak: 0.5,
+      pawpaw: 0.2,
+      redbud: 0.3
+    };
+
+    let state = {
+      sycamore: 25,
+      oak: 25,
+      pawpaw: 25,
+      redbud: 25
+    };
+
+    function update() {
+      // Normalize to 100%
+      let total = 0;
+      sliders.forEach(s => total += parseInt(s.value));
+      
+      if(total === 0) {
+        sliders.forEach(s => { s.value = 25; total = 100; });
+      }
+
+      let carbonTotal = 0;
+      let diversity = 0;
+      let types = 0;
+
+      sliders.forEach(s => {
+        const id = s.id.replace('val-', '');
+        let pct = (parseInt(s.value) / total) * 100;
+        state[id] = pct;
+        
+        // Update Labels
+        document.getElementById(`lbl-${id}`).innerText = Math.round(pct) + '%';
+        
+        // Update Bars
+        document.getElementById(`bar-${id}`).style.height = pct + '%';
+        document.getElementById(`bar-lbl-${id.charAt(0)}`).innerText = Math.round(pct * 10); // based on 1000 total trees
+        
+        // Math
+        carbonTotal += (pct * 10) * carbonMultipliers[id];
+        
+        if(pct > 0) types++;
+      });
+      
+      // Calculate fake biodiversity index (more even spread = higher score)
+      if(types > 0) {
+        let maxPct = Math.max(state.sycamore, state.oak, state.pawpaw, state.redbud);
+        diversity = (types * 2.5) - ((maxPct - 25) / 10);
+        diversity = Math.max(1, Math.min(10, diversity));
+      }
+
+      document.getElementById('out-carbon').innerText = Math.round(carbonTotal);
+      document.getElementById('out-bio').innerText = diversity.toFixed(1);
+    }
+
+    sliders.forEach(s => s.addEventListener('input', update));
+    
+    function exportJSON() {
+      const data = {
+        totalTrees: 1000,
+        mix: {
+          sycamore: Math.round(state.sycamore * 10),
+          oak: Math.round(state.oak * 10),
+          pawpaw: Math.round(state.pawpaw * 10),
+          redbud: Math.round(state.redbud * 10)
+        },
+        cost: 2000,
+        estimatedCarbon10Yr: document.getElementById('out-carbon').innerText
+      };
+      navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => alert("Copied to clipboard!"));
+    }
+    
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camp Stewardship Education | Conservation Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-card: rgba(18,26,22,0.8);
+      --accent-green: #4ade80;
+      --accent-gold: #fbbf24;
+      --accent-red: #f87171;
+      --text-primary: #f0fdf4;
+      --text-secondary: #86efac;
+      --border: rgba(74,222,128,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      transition: all 0.3s ease;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .header h1 { color: var(--accent-green); }
+    
+    /* Toggle */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    
+    .switch input { opacity: 0; width: 0; height: 0; }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-secondary);
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider { background-color: var(--accent-green); }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+      background-color: var(--bg-primary);
+    }
+    
+    /* Accordion / Cards */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    
+    .sec-header {
+      padding: 1.5rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      background: rgba(18,26,22,0.6);
+    }
+    .sec-header:hover { background: rgba(74,222,128,0.1); }
+    
+    .sec-content {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: #cbd5e1;
+    }
+    
+    .section.open .sec-content {
+      padding: 1.5rem;
+      max-height: 500px;
+    }
+    
+    .sec-content ul {
+      margin-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    /* Icons via CSS */
+    .icon-trash { color: var(--accent-green); }
+    .icon-waste { color: var(--accent-gold); }
+    .icon-fire { color: var(--accent-red); }
+    
+    /* POCKET CARD MODE */
+    body.pocket-mode {
+      background: #ffffff;
+      color: #000000;
+    }
+    body.pocket-mode .header h1 { color: #000000; }
+    body.pocket-mode .section {
+      background: none;
+      border: 2px solid #000;
+      border-radius: 0;
+    }
+    body.pocket-mode .sec-header {
+      background: #f0f0f0;
+      color: #000;
+    }
+    body.pocket-mode .sec-content {
+      color: #333;
+      padding: 1rem !important;
+      max-height: none !important;
+    }
+    body.pocket-mode .hide-pocket { display: none; }
+    
+    .btn {
+      padding: 0.5rem 1rem;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Stewardship Protocols</h1>
+    <div class="toggle-container hide-pocket">
+      <a href="hub.html" class="btn" style="margin-right:1rem;">Hub</a>
+      <span style="font-size: 0.8rem; text-transform:uppercase;">Print Mode</span>
+      <label class="switch">
+        <input type="checkbox" id="mode-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <p class="hide-pocket" style="margin-bottom: 2rem; color:var(--text-secondary);">
+    These protocols are designed for harm reduction and environmental protection. Compliance with these standards forms the basis of the stewardship agreement.
+  </p>
+
+  <div class="section open">
+    <div class="sec-header">
+      <span><span class="icon-trash">🗑️</span> Trash & Site Maintenance</span>
+      <span class="hide-pocket sign">-</span>
+    </div>
+    <div class="sec-content">
+      <p>Keep the woods clean to prevent disease and protect wildlife.</p>
+      <ul>
+        <li><strong>Bag In / Bag Out:</strong> All trash must be in tied bags.</li>
+        <li><strong>Dumpsters:</strong> Do not hoard trash. Take bags to designated Sprawlmap dumpsters weekly.</li>
+        <li><strong>No Scattering:</strong> Keep camps consolidated. Do not spread belongings across large areas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section open">
+    <div class="sec-header">
+      <span><span class="icon-waste">🧻</span> Human Waste Protocol</span>
+      <span class="hide-pocket sign">-</span>
+    </div>
+    <div class="sec-content">
+      <p>Protecting the watershed is the #1 priority for Parks & Rec.</p>
+      <ul>
+        <li><strong>Cat-Holes:</strong> Dig 6-8 inches deep. Must be covered completely with dirt when done.</li>
+        <li><strong>Distance:</strong> Minimum 200 feet from any creek, river, or water source.</li>
+        <li><strong>Wag Bags:</strong> Use provided wag bags when digging is not possible. Do not leave surface waste.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section open">
+    <div class="sec-header">
+      <span><span class="icon-fire">🔥</span> Fire Safety</span>
+      <span class="hide-pocket sign">-</span>
+    </div>
+    <div class="sec-content">
+      <p>Uncontrolled fires are the fastest way to trigger a camp sweep.</p>
+      <ul>
+        <li><strong>Containment:</strong> Fires must be in a ring of rocks or a dug pit.</li>
+        <li><strong>Clearance:</strong> Clear all leaves and brush 5 feet around the ring.</li>
+        <li><strong>Attendance:</strong> Never leave a fire unattended. Put it completely OUT (cold to the touch) before sleeping or leaving.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section open">
+    <div class="sec-header">
+      <span><span>⚕️</span> Harm Reduction</span>
+      <span class="hide-pocket sign">-</span>
+    </div>
+    <div class="sec-content">
+      <p>Keep your community safe.</p>
+      <ul>
+        <li><strong>Naloxone:</strong> Keep Narcan visible and accessible. Let neighbors know where it is.</li>
+        <li><strong>Buddy System:</strong> Check on neighbors daily.</li>
+        <li><strong>Sharps:</strong> Never leave needles on the ground. Use heavy plastic bottles (laundry detergent) for safe disposal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('mode-toggle');
+    toggle.addEventListener('change', (e) => {
+      if(e.target.checked) {
+        document.body.classList.add('pocket-mode');
+        // Force all open
+        document.querySelectorAll('.section').forEach(s => s.classList.add('open'));
+      } else {
+        document.body.classList.remove('pocket-mode');
+      }
+    });
+
+    // Accordions
+    document.querySelectorAll('.sec-header').forEach(header => {
+      header.addEventListener('click', () => {
+        if(document.body.classList.contains('pocket-mode')) return;
+        const parent = header.parentElement;
+        parent.classList.toggle('open');
+        const sign = header.querySelector('.sign');
+        sign.textContent = parent.classList.contains('open') ? '-' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
